@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CatCoin Social Hub</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="auth-screen" class="view">
+        <div class="auth-card">
+            <h1>CatCoin Social 🐱💰</h1>
+            <p>Where memes earn currency.</p>
+            <form id="auth-form">
+                <input type="email" id="auth-email" placeholder="Email" required>
+                <input type="password" id="auth-password" placeholder="Password" required>
+                <input type="text" id="auth-username" placeholder="Username (New users only)">
+                <button type="submit" id="auth-submit-btn">Login / Sign Up</button>
+            </form>
+            <p id="auth-error" class="error-msg"></p>
+        </div>
+    </div>
+
+    <div id="app-screen" class="view d-none">
+        <nav class="top-bar">
+            <h2 onclick="showView('home-feed')">CatCoin Social 🐱💰</h2>
+            <div class="nav-right">
+                <i class="fa-solid fa-trophy nav-icon" onclick="showView('leaderboard-view')"></i>
+                <i class="fa-solid fa-square-plus nav-icon" onclick="showView('create-post-view')"></i>
+                <i class="fa-solid fa-user nav-icon" onclick="showView('profile-view')"></i>
+                <button id="logout-btn">Logout</button>
+            </div>
+        </nav>
+
+        <div id="home-feed" class="sub-view">
+            <div class="feed-container" id="posts-feed-container">
+                <p class="loading">Loading fresh cat memes...</p>
+            </div>
+        </div>
+
+        <div id="create-post-view" class="sub-view d-none">
+            <div class="form-card">
+                <h3>Create Post</h3>
+                <div class="toggle-group">
+                    <button class="toggle-btn active" id="type-meme">🖼️ Meme</button>
+                    <button class="toggle-btn" id="type-kit" disabled>🎬 Kit (Soon)</button>
+                </div>
+                <label class="file-label">
+                    <input type="file" id="post-file" accept="image/*">
+                    <span>Choose Image File</span>
+                </label>
+                <textarea id="post-caption" placeholder="Write a hilarious cat caption..."></textarea>
+                <button id="submit-post-btn">Publish Post</button>
+            </div>
+        </div>
+
+        <div id="profile-view" class="sub-view d-none">
+            <div class="profile-card">
+                <div class="profile-header-main">
+                    <div class="profile-avatar-placeholder">🐱</div>
+                    <div>
+                        <h2 id="profile-username">@username</h2>
+                        <p id="profile-rank">Rank: Kitty Rookie</p>
+                    </div>
+                </div>
+                <div class="profile-coin-stats">
+                    <span class="coin-badge">🪙 <span id="profile-coins">0</span> Cat Coins</span>
+                </div>
+                <div class="profile-gallery" id="user-posts-grid">
+                    </div>
+            </div>
+        </div>
+
+        <div id="leaderboard-view" class="sub-view d-none">
+            <div class="leaderboard-card">
+                <h3>🏆 Top Cat Users</h3>
+                <ol id="leaderboard-list">
+                    </ol>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>
